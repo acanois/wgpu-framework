@@ -2231,7 +2231,6 @@ dependencies = [
  "env_logger",
  "log",
  "pollster",
- "wasm-bindgen",
  "wgpu",
  "winit",
 ]
