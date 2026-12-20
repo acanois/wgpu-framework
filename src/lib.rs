@@ -14,6 +14,7 @@ use wasm_bindgen::prelude::*;
 #[cfg(target_arch = "wasm32")]
 use winit::platform::web::EventLoopExtWebSys;
 
+/// renderer.rs
 #[repr(C)]
 #[derive(Copy, Clone, Debug, bytemuck::Pod, bytemuck::Zeroable)]
 struct Vertex {
@@ -58,8 +59,8 @@ const VERTICES: &[Vertex] = &[
 ];
 
 const INDICES: &[u16] = &[0, 1, 2];
-// const INDICES: &[u16] = &[0, 1, 4, 1, 2, 4, 2, 3, 4, /* padding */ 0];
 
+/// gpu.rs
 pub struct State {
     surface: wgpu::Surface<'static>,
     device: wgpu::Device,
@@ -146,6 +147,7 @@ impl State {
             color_space: wgpu::SurfaceColorSpace::Auto,
         };
 
+        /// renderer.rs
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("Shader"),
             source: wgpu::ShaderSource::Wgsl(include_str!("shader.wgsl").into()),
@@ -232,6 +234,7 @@ impl State {
         })
     }
 
+    /// gpu.rs
     pub fn resize(&mut self, width: u32, height: u32) {
         if width > 0 && height > 0 {
             self.config.width = width;
@@ -250,6 +253,7 @@ impl State {
         }
     }
 
+    /// renderer.rs
     fn render(&mut self) -> anyhow::Result<()> {
         self.window.request_redraw();
 
@@ -323,6 +327,7 @@ impl State {
     }
 }
 
+/// app.rs
 pub struct App {
     #[cfg(target_arch = "wasm32")]
     proxy: Option<winit::event_loop::EventLoopProxy<State>>,
