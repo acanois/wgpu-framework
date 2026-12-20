@@ -4,8 +4,8 @@ use std::sync::Arc;
 
 use winit::window::Window;
 
-/// Owns the connection to the GPU and the window's surface.
-/// Knows nothing about what gets drawn.
+/// Owns the connection to the GPU and the window's surface
+/// Knows nothing about what gets drawn
 pub(crate) struct Gpu {
     surface: wgpu::Surface<'static>,
     pub(crate) device: wgpu::Device,

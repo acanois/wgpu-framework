@@ -12,7 +12,7 @@ use winit::{
 
 use crate::{gpu::Gpu, renderer::ShapeRenderer};
 
-/// Everything that only exists once the window has been created.
+/// Everything that only exists once the window has been created
 struct State {
     window: Arc<Window>,
     gpu: Gpu,
@@ -23,7 +23,11 @@ impl State {
     fn new(window: Arc<Window>) -> anyhow::Result<Self> {
         let gpu = pollster::block_on(Gpu::new(window.clone()))?;
         let shapes = ShapeRenderer::new(&gpu.device, gpu.format());
-        Ok(Self { window, gpu, shapes })
+        Ok(Self {
+            window,
+            gpu,
+            shapes,
+        })
     }
 
     fn update(&mut self) {}
