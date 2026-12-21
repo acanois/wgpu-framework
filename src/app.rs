@@ -95,6 +95,8 @@ pub(crate) struct App {
 }
 
 impl ApplicationHandler for App {
+    /// Required method
+    /// Emitted when the application has been resumed
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
         if self.state.is_some() {
             return;
@@ -108,6 +110,8 @@ impl ApplicationHandler for App {
         self.state = Some(State::new(window).unwrap());
     }
 
+    /// Required method
+    /// Emitted when the OS sends an event to a winit window
     fn window_event(&mut self, event_loop: &ActiveEventLoop, _id: WindowId, event: WindowEvent) {
         let Some(state) = &mut self.state else {
             return;
